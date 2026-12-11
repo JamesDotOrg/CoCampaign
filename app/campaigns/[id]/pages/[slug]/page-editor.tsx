@@ -1394,7 +1394,7 @@ notes: ""
           {mode !== "handout" && breadcrumbsEl}
           <article className={mode === "handout" ? "preview page-reader handout-preview" : "preview page-reader"}>
             <ArticleContent html={preview} onClick={onPreviewClick} />
-            {canManage && mode === "gm" && <ArticleStatblocks campaignId={campaign.id} slug={slug} />}
+            {mode !== "handout" && <ArticleStatblocks campaignId={campaign.id} slug={slug} mode={canManage && mode === "gm" ? "gm" : "player"} />}
           </article>
           {mode !== "handout" && (visibleRelationships.length > 0 || incomingRelationships.length > 0) && (
             <section className="rel-panel">
@@ -1997,14 +1997,14 @@ notes: ""
               <textarea ref={textareaRef} value={content} onChange={onContentChange} onKeyDown={onEditorKeyDown} onPaste={onPaste} spellCheck={false} readOnly={!fieldsEditable} />
               <article className={mode === "handout" ? "preview handout-preview" : "preview"}>
                 <ArticleContent html={preview} onClick={onPreviewClick} />
-            {canManage && mode === "gm" && <ArticleStatblocks campaignId={campaign.id} slug={slug} />}
+            {mode !== "handout" && <ArticleStatblocks campaignId={campaign.id} slug={slug} mode={canManage && mode === "gm" ? "gm" : "player"} />}
               </article>
             </div>
           </div>
         ) : (
           <article className={mode === "handout" ? "preview page-reader handout-preview" : "preview page-reader"}>
             <ArticleContent html={preview} onClick={onPreviewClick} />
-            {canManage && mode === "gm" && <ArticleStatblocks campaignId={campaign.id} slug={slug} />}
+            {mode !== "handout" && <ArticleStatblocks campaignId={campaign.id} slug={slug} mode={canManage && mode === "gm" ? "gm" : "player"} />}
           </article>
         )}
       </section>

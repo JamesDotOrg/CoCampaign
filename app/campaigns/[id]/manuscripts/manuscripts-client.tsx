@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Manuscript } from "@/lib/manuscripts";
 import type { WikiPage } from "@/lib/types";
 import { renderArticle } from "@/lib/article";
+import ArticleStatblocks from "@/app/components/article-statblocks";
 
 type KnownPage = { slug: string; name: string; category: string };
 
@@ -173,6 +174,7 @@ export default function ManuscriptsClient({ campaignId }: { campaignId: number }
           {readLoading ? <p className="muted">Loading pages…</p> : readPages.map((p, i) => (
             <article key={p.slug} className="manuscript-chapter preview">
               <ArticleContent html={renderArticle(p.content, p.frontmatter, "gm", undefined, (path) => `/campaign-media/${campaignId}/${path.split("/").map(encodeURIComponent).join("/")}`)} />
+              <ArticleStatblocks campaignId={campaignId} slug={p.slug} />
               {i < readPages.length - 1 && <hr className="manuscript-break" />}
             </article>
           ))}
