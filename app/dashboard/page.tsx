@@ -1,4 +1,4 @@
-import os from "node:os";
+import { localCampaignBasePath } from "@/lib/local-campaign-path";
 import nodePath from "node:path";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -15,7 +15,7 @@ export default async function DashboardPage() {
   if (!user) redirect("/login");
   if (user.mustChangePassword) redirect("/change-password");
   const campaigns = listCampaigns(user.id);
-  const suggestedBasePath = nodePath.join(os.homedir(), "Campaigns");
+  const suggestedBasePath = localCampaignBasePath();
 
   return (
     <main className="app-shell dashboard-shell">

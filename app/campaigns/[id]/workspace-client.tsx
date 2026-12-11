@@ -833,6 +833,9 @@ export default function CampaignClient({ campaign, categories }: { campaign: Cam
           <Link href={`/campaigns/${campaign.id}/lexicon`} className="nav-link nav-tool-link" aria-label="Lexicon"><span aria-hidden="true">Ⓛ</span> Lexicon</Link>
         )}
         {canManage && (
+          <Link href={`/campaigns/${campaign.id}/statblocks`} className="nav-link nav-tool-link">Statblocks</Link>
+        )}
+        {canManage && (
           <Link href={`/campaigns/${campaign.id}/manuscripts`} className="nav-link nav-tool-link" aria-label="Manuscripts"><span aria-hidden="true">📜</span> Manuscripts</Link>
         )}
         {canManage && (

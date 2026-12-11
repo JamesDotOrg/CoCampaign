@@ -1,5 +1,5 @@
-﻿import fs from "node:fs/promises";
-import os from "node:os";
+import fs from "node:fs/promises";
+import { localCampaignBasePath } from "@/lib/local-campaign-path";
 import nodePath from "node:path";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
 
   if (input.mode === "local") {
     const safeName = input.name.replace(/[<>:"/\\|?*]/g, "-").trim() || "campaign";
-    const defaultPath = nodePath.join(os.homedir(), "Campaigns", safeName);
+    const defaultPath = nodePath.join(localCampaignBasePath(), safeName);
     const absPath = nodePath.resolve(input.localPath || defaultPath);
     await fs.mkdir(absPath, { recursive: true });
     const basename = nodePath.basename(absPath);

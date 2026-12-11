@@ -121,6 +121,7 @@ export default function CommandPalette() {
         list.push({ id: "nav-maps", group: "Go to", label: "Maps", run: go(`/campaigns/${currentId}/maps`) });
         list.push({ id: "nav-health", group: "Go to", label: "Campaign health", run: go(`/campaigns/${currentId}/health`) });
         list.push({ id: "nav-lexicon", group: "Go to", label: "Lexicon", run: go(`/campaigns/${currentId}/lexicon`) });
+        list.push({ id: "nav-statblocks", group: "Go to", label: "Statblocks", run: go(`/campaigns/${currentId}/statblocks`) });
         list.push({ id: "nav-manuscripts", group: "Go to", label: "Manuscripts", run: go(`/campaigns/${currentId}/manuscripts`) });
         list.push({ id: "nav-boards", group: "Go to", label: "Boards", run: go(`/campaigns/${currentId}/boards`) });
         list.push({ id: "nav-admin", group: "Go to", label: "GM Admin", run: go(`/campaigns/${currentId}/admin`) });

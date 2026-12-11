@@ -7,10 +7,10 @@ import RepoRefreshButton from "./components/repo-refresh-button";
 import ThemePicker from "./components/theme-picker";
 
 export const metadata: Metadata = {
-  title: "CampaignRepo",
+  title: "CoCampaign",
   description: "Git-backed RPG campaign platform for Game Masters",
   manifest: "/manifest.json",
-  appleWebApp: { capable: true, title: "CampaignRepo", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "CoCampaign", statusBarStyle: "black-translucent" },
   other: { "mobile-web-app-capable": "yes" }
 };
 

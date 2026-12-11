@@ -1,8 +1,9 @@
 services:
   campaignrepo:
     build: .
+    image: cocampaign:0.2.0
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       # Set to "true" only when serving behind HTTPS (e.g. a reverse proxy).
       SECURE_COOKIES: "false"

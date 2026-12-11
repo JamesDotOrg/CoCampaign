@@ -1,9 +1,9 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "CampaignRepo",
-    short_name: "CampaignRepo",
+    name: "CoCampaign",
+    short_name: "CoCampaign",
     description: "GitHub-backed RPG campaign wiki & worldbuilding tool",
     start_url: "/dashboard",
     display: "standalone",

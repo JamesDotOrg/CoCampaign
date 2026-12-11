@@ -10008,3 +10008,21 @@ button.danger:hover:not(:disabled) { background: #c0392b; }
 }
 
 .preview table:not([class]) tbody tr:last-child td { border-bottom: 0; }
+
+/* CoCampaign statblock studio */
+.statblock-studio { max-width: 1200px; margin: 1rem auto; padding: 1rem; }
+.statblock-actions { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin:.7rem 0; }
+.statblock-workspace { display:grid; grid-template-columns:minmax(190px, 270px) minmax(0,1fr); gap:1.2rem; }
+.statblock-workspace aside,.statblock-form { display:flex; flex-direction:column; gap:.65rem; min-width:0; }
+.statblock-workspace aside button[aria-pressed=true] { outline:2px solid currentColor; }
+.statblock-studio label { display:flex; flex-direction:column; gap:.25rem; }
+.statblock-studio input:not([type=checkbox]),.statblock-studio select,.statblock-studio textarea { width:100%; min-width:0; }
+.statblock-fieldset { border:0; padding:0; min-width:0; }
+.statblock-field,.statblock-card { border:1px solid currentColor; border-radius:8px; padding:1rem; margin:.75rem 0; min-width:0; }
+.statblock-card h2,.statblock-card h3 { margin:.3rem 0; }
+.statblock-grid { display:grid; gap:.65rem; margin:.5rem 0; }
+.statblock-grid dt { font-size:.8rem; opacity:.8; }
+.statblock-grid dd,.statblock-notes { margin:.15rem 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.statblock-error { border:1px solid #d56b6b; padding:.6rem; }
+.statblock-article { margin-top:1rem; }
+@media(max-width:700px){.statblock-workspace{grid-template-columns:1fr;}.statblock-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}

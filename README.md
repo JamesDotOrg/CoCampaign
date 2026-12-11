@@ -1,4 +1,4 @@
-# CampaignRepo
+# CoCampaign
 
 CampaignRepo is a self-hosted campaign manager for tabletop roleplaying games. It turns a GitHub repository or local folder into a shared wiki with session notes, characters, maps, relationships, quests, and a player portal.
 
@@ -39,6 +39,14 @@ Any game can use the wiki. Built-in template packs cover fantasy, modern, scienc
 
 More views: [page editor](docs/screenshots/editor.png), [GM review queue](docs/screenshots/review-queue.png), and [player portal](docs/screenshots/player-portal.png).
 
+## CoCampaign preview (v0.2.0)
+
+CoCampaign is a local-first fork of CampaignRepo, retaining its MIT license and existing campaign tools. The new **Statblocks** campaign tool lets GMs create reusable statblocks, edit templates, import/export JSON packages, and attach statblocks to a wiki article by its exact slug. Statblocks are shown in GM previews only, not player portals or published articles. The library lives in `wiki/statblocks/library.json` and is included in campaign exports. Template fields support text, numbers, long text, booleans, selections and calculated sums. This is not a complete game rules engine.
+
+### Docker Desktop (recommended)
+
+From this checkout run `docker compose up -d --build` and visit http://127.0.0.1:3000. The image is built from this repository, not downloaded from upstream. New local campaigns default to /app/data/campaigns, which shares the persistent volume with SQLite. Existing campaign paths are not automatically migrated: back up older container-only folders before recreating containers. Do not use `docker compose down -v` unless you intend to delete the persistent volume. No GitHub or AI account is required for local campaigns.
+
 ## Quick Start
 
 Install the project dependencies and start the development server:
@@ -73,15 +81,7 @@ The application uses Next.js, React, TypeScript, and SQLite. Its database holds 
 
 ## Docker
 
-Run the published image:
-
-```bash
-docker compose -f docker-compose.image.yml up -d
-```
-
-The image is `ghcr.io/avorial/campaignrepo:latest`. The Compose file maps port 3000 and persists application data in the `campaignrepo-data` volume at `/app/data`.
-
-To build from this checkout:
+Build the CoCampaign image from this checkout:
 
 ```bash
 docker compose up -d --build
@@ -90,8 +90,8 @@ docker compose up -d --build
 Without Compose:
 
 ```bash
-docker build -t campaignrepo .
-docker run -p 3000:3000 -v campaignrepo-data:/app/data campaignrepo
+docker build -t cocampaign:0.2.0 .
+docker run -p 127.0.0.1:3000:3000 -v campaignrepo-data:/app/data cocampaign:0.2.0
 ```
 
 For Portainer, use the supplied Compose file. A Git-based stack can track `refs/heads/main` in this repository using `docker-compose.yml`; an image-based stack uses `docker-compose.image.yml`.

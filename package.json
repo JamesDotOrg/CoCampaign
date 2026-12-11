@@ -1,11 +1,11 @@
 {
-  "name": "campaignrepo",
-  "version": "1.0.0",
+  "name": "cocampaign",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --hostname 127.0.0.1",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
@@ -47,7 +47,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/avorial/CampaignRepo.git"
+    "url": "git+https://github.com/JamesDotOrg/CoCampaign.git"
   },
   "keywords": [
     "tabletop-rpg",
@@ -65,7 +65,7 @@
   "license": "MIT",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/avorial/CampaignRepo/issues"
+    "url": "https://github.com/JamesDotOrg/CoCampaign/issues"
   },
-  "homepage": "https://github.com/avorial/CampaignRepo#readme"
+  "homepage": "https://github.com/JamesDotOrg/CoCampaign#readme"
 }
