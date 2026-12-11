@@ -39,9 +39,9 @@ Any game can use the wiki. Built-in template packs cover fantasy, modern, scienc
 
 More views: [page editor](docs/screenshots/editor.png), [GM review queue](docs/screenshots/review-queue.png), and [player portal](docs/screenshots/player-portal.png).
 
-## CoCampaign preview (v0.2.0)
+## CoCampaign preview (v0.3.0)
 
-CoCampaign is a local-first fork of CampaignRepo, retaining its MIT license and existing campaign tools. The new **Statblocks** campaign tool lets GMs create reusable statblocks, edit templates, import/export JSON packages, and attach statblocks to multiple wiki articles using the article picker. Statblocks are shown in GM previews only, not player portals or published articles. The library lives in `wiki/statblocks/library.json` and is included in campaign exports. Template fields support text, numbers, long text, booleans, selections and calculated sums. A generic dice roller accepts NdM with an optional signed modifier. This is not a complete game rules engine.
+CoCampaign is a local-first fork of CampaignRepo, retaining its MIT license and existing campaign tools. The new **Statblocks** campaign tool lets GMs create reusable statblocks, edit templates, import/export JSON packages, and attach statblocks to multiple wiki articles using the article picker. Statblocks are shown in GM previews only, not player portals or published articles. The library lives in `wiki/statblocks/library.json` and is included in campaign exports. Template fields support text, numbers, long text, booleans, selections calculated sums and arithmetic formulas. Templates also support appearance, field spans, and dice pool rules. JSON, YAML and CoCampaign CSV transfer are available. A generic dice roller accepts NdM with an optional signed modifier. This is not a complete game rules engine.
 
 ### Docker Desktop (recommended)
 
@@ -90,8 +90,8 @@ docker compose up -d --build
 Without Compose:
 
 ```bash
-docker build -t cocampaign:0.2.0 .
-docker run -p 127.0.0.1:3000:3000 -v campaignrepo-data:/app/data cocampaign:0.2.0
+docker build -t cocampaign:0.3.0 .
+docker run -p 127.0.0.1:3000:3000 -v campaignrepo-data:/app/data cocampaign:0.3.0
 ```
 
 For Portainer, use the supplied Compose file. A Git-based stack can track `refs/heads/main` in this repository using `docker-compose.yml`; an image-based stack uses `docker-compose.image.yml`.

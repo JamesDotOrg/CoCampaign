@@ -15,7 +15,7 @@ export default async function StatblocksPage({params}:{params:Promise<{id:string
   if(!campaign||!canManageCampaign(user.id,campaign.id))redirect("/dashboard");
   const theme=await loadCampaignTheme(campaign,user.githubToken);
   return <main className="app-shell" data-theme={theme.preset||undefined} style={themeToCssVars(theme) as CSSProperties}>
-    <header className="topbar"><div><Link href={"/campaigns/"+campaign.id} className="quiet-link">{campaign.name}</Link><h1>Statblocks</h1><p className="muted">Reusable game statistics and custom template packages. GM-only.</p></div></header>
+    <header className="topbar"><div><Link href={"/campaigns/"+campaign.id} className="quiet-link">{campaign.name}</Link><h1>Statblocks</h1><p className="muted">Reusable game statistics, custom templates and controlled sharing.</p></div></header>
     <StatblockClient campaignId={campaign.id}/>
   </main>;
 }

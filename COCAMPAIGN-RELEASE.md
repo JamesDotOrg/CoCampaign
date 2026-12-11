@@ -1,8 +1,9 @@
-# CoCampaign preview 0.2.0
+# CoCampaign 0.3.0 preview
 
-- Existing upstream world encyclopedia, maps, calendar/timeline, manuscripts, sessions, quests, relationships and character sheets remain available.
-- New campaign-scoped statblock library and custom template editor, with generic starter templates, typed fields, sections, columns, calculated sums, duplication, search, JSON package transfer, and GM-only multi-article attachments and a generic dice roller.
-- Existing campaign storage adapter and backup paths are retained. Docker builds with Node 22 and places new local campaign data in the persistent /app/data volume. Existing campaign folders are not moved.
-- Community publishing and optional integrations remain upstream functionality; the public gallery login link is removed, and Docker binds only to localhost. This is not a full removal or redesign of those systems. Private campaign pages are no longer cached by the service worker.
-- No system-specific rule engine, arbitrary formula execution, drag-and-drop layout or public/player-visible statblocks in this preview.
-- Automated tests added; run npm run typecheck, npm test, and docker compose up -d --build before using real campaign data.
+- Existing 0.2 library files remain compatible. New properties are optional.
+- Improved themed library and template editor, search by tags, system filtering, drag-and-drop with Up/Down fallback, live preview, accent, density, style and field spans.
+- Safe arithmetic formulas and declarative dice rules (sum or count successes). No executable plugins or arbitrary CSS.
+- JSON, YAML and lossless CoCampaign CSV transfer; CSV stores one JSON record per row.
+- Block and field sharing controls default to GM-only. Authenticated sharing requires the article API integration.
+- Existing maps, timelines, manuscripts, articles, relationships and other inherited features remain.
+- Full game rules engines, expanded map/calendar tools, removal of upstream community features and production verification remain outstanding.

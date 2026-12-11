@@ -10026,3 +10026,28 @@ button.danger:hover:not(:disabled) { background: #c0392b; }
 .statblock-error { border:1px solid #d56b6b; padding:.6rem; }
 .statblock-article { margin-top:1rem; }
 @media(max-width:700px){.statblock-workspace{grid-template-columns:1fr;}.statblock-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+
+/* CoCampaign 0.3: statblock studio, using campaign theme tokens */
+.statblock-studio { width:min(100%,1240px); }
+.statblock-toolbar { position:sticky; top:0; z-index:3; background:var(--bg-surface); padding:12px; border:1px solid var(--border-soft); border-radius:10px; }
+.statblock-spacer { flex:1; }
+.statblock-workspace { align-items:start; }
+.statblock-workspace aside { background:var(--bg-surface); border:1px solid var(--border-soft); border-radius:10px; padding:12px; }
+.statblock-workspace aside button[aria-pressed] { text-align:left; display:flex; flex-direction:column; gap:4px; }
+.statblock-workspace aside button small { color:var(--muted); font-weight:normal; }
+.statblock-form { background:var(--bg-surface); border:1px solid var(--border-soft); border-radius:10px; padding:16px; }
+.statblock-field,.statblock-card { border-color:var(--border-strong); background:var(--bg-elevated); }
+.statblock-field[data-drop=true] { outline:2px dashed var(--accent); }
+.statblock-grip { cursor:grab; user-select:none; color:var(--muted); }
+.statblock-field code { font-size:.75rem; overflow-wrap:anywhere; }
+.statblock-card[data-style=framed] { border-top:3px solid var(--statblock-accent); }
+.statblock-card[data-style=plain] { border:0; background:transparent; }
+.statblock-card[data-style=parchment] { color:#302418; background:#f2e6ce; border:2px solid var(--statblock-accent); --muted:#6b5744; --border-soft:#c7b99f; }
+.statblock-card h3 { border-bottom:1px solid var(--statblock-accent); padding-bottom:5px; }
+.statblock-grid>div { padding:8px; border:1px solid var(--border-soft); border-radius:5px; min-width:0; }
+.statblock-card[data-density=compact] { padding:9px; }
+.statblock-card[data-density=compact] .statblock-grid { gap:4px; }
+.statblock-card[data-density=compact] .statblock-grid>div { padding:4px; }
+.statblock-private { font-size:.7em; color:var(--muted); }
+.statblock-notes { border-top:1px dashed var(--border-soft); padding-top:8px; }
+@media(max-width:700px){.statblock-toolbar{position:static;}.statblock-grid>div{grid-column:span 1!important;}}

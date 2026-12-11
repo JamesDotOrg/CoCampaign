@@ -1,6 +1,6 @@
 services:
   campaignrepo:
-    image: cocampaign:0.2.0
+    image: cocampaign:0.3.0
     pull_policy: never
     pull_policy: always
     ports:
