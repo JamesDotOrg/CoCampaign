@@ -41,7 +41,7 @@ More views: [page editor](docs/screenshots/editor.png), [GM review queue](docs/s
 
 ## CoCampaign preview (v0.2.0)
 
-CoCampaign is a local-first fork of CampaignRepo, retaining its MIT license and existing campaign tools. The new **Statblocks** campaign tool lets GMs create reusable statblocks, edit templates, import/export JSON packages, and attach statblocks to a wiki article by its exact slug. Statblocks are shown in GM previews only, not player portals or published articles. The library lives in `wiki/statblocks/library.json` and is included in campaign exports. Template fields support text, numbers, long text, booleans, selections and calculated sums. This is not a complete game rules engine.
+CoCampaign is a local-first fork of CampaignRepo, retaining its MIT license and existing campaign tools. The new **Statblocks** campaign tool lets GMs create reusable statblocks, edit templates, import/export JSON packages, and attach statblocks to multiple wiki articles using the article picker. Statblocks are shown in GM previews only, not player portals or published articles. The library lives in `wiki/statblocks/library.json` and is included in campaign exports. Template fields support text, numbers, long text, booleans, selections and calculated sums. A generic dice roller accepts NdM with an optional signed modifier. This is not a complete game rules engine.
 
 ### Docker Desktop (recommended)
 

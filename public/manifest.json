@@ -1,7 +1,7 @@
 {
-  "name": "CampaignRepo",
-  "short_name": "CampaignRepo",
-  "description": "Git-backed RPG campaign platform for Game Masters",
+  "name": "CoCampaign",
+  "short_name": "CoCampaign",
+  "description": "Local-first RPG campaign management and worldbuilding",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#0d0d0f",

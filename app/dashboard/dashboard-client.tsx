@@ -18,7 +18,7 @@ type DashboardPanelState = {
 function defaultPanelState(githubConnected: boolean, repoCount: number): DashboardPanelState {
   return {
     github: false,
-    build: !githubConnected && repoCount === 0,
+    build: repoCount === 0,
     ai: false,
     mcp: false
   };

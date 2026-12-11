@@ -1,6 +1,6 @@
 "use client";
 import { useEffect,useState } from "react";
-import { librarySchema,type Library,type Field,type Template,type Statblock } from "@/lib/statblocks";
+import { librarySchema,mergeLibraries,type Library,type Field,type Template,type Statblock } from "@/lib/statblocks";
 import StatblockCard from "@/app/components/statblock-card";
 
 const uid=()=>crypto.randomUUID();
@@ -18,6 +18,10 @@ export default function StatblockClient({campaignId}:{campaignId:number}){
   const [templateId,setTemplateId]=useState("");
   const [query,setQuery]=useState("");
   const [transfer,setTransfer]=useState("");
+  const [pages,setPages]=useState<{slug:string;frontmatter?:{name?:string}}[]>([]);
+  const [dice,setDice]=useState("2d6");
+  const [roll,setRoll]=useState("");
+  useEffect(()=>{const abort=new AbortController();fetch("/api/campaigns/"+campaignId+"/pages",{signal:abort.signal}).then(r=>r.ok?r.json():null).then(d=>setPages(d?.pages??[])).catch(()=>{});return()=>abort.abort();},[campaignId]);
   async function load(){
     setBusy(true);setError("");
     try{const r=await fetch(url,{cache:"no-store"});const d=await r.json();if(!r.ok)throw Error(d.error);setLibrary(d.library);setRevision(d.revision);setDirty(false);}
@@ -42,7 +46,7 @@ export default function StatblockClient({campaignId}:{campaignId:number}){
   const updateTemplate=(t:Template)=>change({...library,templates:library.templates.map(x=>x.id===t.id?t:x)});
   function newBlock(){
     const t=template||library!.templates[0];if(!t)return;
-    const b:Statblock={id:uid(),templateId:t.id,name:"New statblock",pageSlug:"",notes:"",values:{}};
+    const b:Statblock={id:uid(),templateId:t.id,name:"New statblock",pageSlugs:[],notes:"",values:{}};
     change({...library!,blocks:[...library!.blocks,b]});setSelected(b.id);
   }
   function newTemplate(){
@@ -53,11 +57,12 @@ export default function StatblockClient({campaignId}:{campaignId:number}){
     const link=document.createElement("a");const objectUrl=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));link.href=objectUrl;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
   }
   function importData(){
-    try{const parsed=librarySchema.parse(JSON.parse(transfer));const merged=librarySchema.parse({version:1,templates:[...library!.templates,...parsed.templates],blocks:[...library!.blocks,...parsed.blocks]});change(merged);setTransfer("");}
+    try{const parsed=librarySchema.parse(JSON.parse(transfer));const merged=mergeLibraries(library!,parsed);change(merged);setTransfer("");}
     catch(e){setError("Import failed: "+(e instanceof Error?e.message:"Invalid JSON"));}
   }
   return <section className="statblock-studio">
     <div className="statblock-actions"><button onClick={()=>setTab("blocks")}>Library</button><button onClick={()=>setTab("templates")}>Templates</button><button onClick={()=>setTab("transfer")}>Import / Export</button><button disabled={busy||!dirty} onClick={save}>Save changes</button><button disabled={busy} onClick={()=>{if(!dirty||window.confirm("Discard unsaved edits?"))void load();}}>Reload</button><span role="status">{busy?"Working…":dirty?"Unsaved changes":"Saved"}</span></div>
+    <div className="statblock-actions"><label>Dice (NdM ± modifier)<input value={dice} onChange={e=>setDice(e.target.value)}/></label><button onClick={()=>{const m=/^(\\d{1,2})d(\\d{1,4})([+-]\\d{1,5})?$/.exec(dice.replace(/\\s/g,"").toLowerCase());if(!m||Number(m[1])<1||Number(m[2])<2){setRoll("Use an expression such as 2d6+3.");return;}const rolls=Array.from({length:Number(m[1])},()=>1+Math.floor(Math.random()*Number(m[2])));const mod=Number(m[3]||0);setRoll("["+rolls.join(", ")+"] "+(mod>=0?"+":"")+mod+" = "+(rolls.reduce((a,b)=>a+b,0)+mod));}}>Roll</button><span role="status">{roll}</span></div>
     {error&&<p role="alert" className="statblock-error">{error}</p>}
     <fieldset disabled={busy} className="statblock-fieldset">
     {tab==="blocks"&&<div className="statblock-workspace"><aside>
@@ -67,7 +72,9 @@ export default function StatblockClient({campaignId}:{campaignId:number}){
       {library.blocks.filter(b=>[b.name,library.templates.find(t=>t.id===b.templateId)?.system||"",library.templates.find(t=>t.id===b.templateId)?.name||""].join(" ").toLowerCase().includes(query.toLowerCase())).map(b=><button key={b.id} type="button" aria-pressed={selected===b.id} onClick={()=>setSelected(b.id)}>{b.name}</button>)}
     </aside><div>{active&&activeTemplate?<><div className="statblock-form">
       <label>Name<input value={active.name} onChange={e=>updateBlock({...active,name:e.target.value})}/></label>
-      <label>Attach to wiki article (exact page slug)<input placeholder="e.g. City-Guard" value={active.pageSlug} onChange={e=>updateBlock({...active,pageSlug:e.target.value})}/></label>
+      <div><strong>Linked wiki articles</strong><p className="muted">The same statblock appears in every selected article's GM preview.</p>
+      <select aria-label="Attach article" value="" onChange={e=>{if(e.target.value&&!active.pageSlugs.includes(e.target.value))updateBlock({...active,pageSlugs:[...active.pageSlugs,e.target.value]});}}><option value="">Attach an article…</option>{pages.filter(p=>!active.pageSlugs.includes(p.slug)).map(p=><option key={p.slug} value={p.slug}>{p.frontmatter?.name||p.slug}</option>)}</select>
+      {active.pageSlugs.map(slug=><div key={slug} className="statblock-actions"><a href={"/campaigns/"+campaignId+"/pages/"+encodeURIComponent(slug)}>{pages.find(p=>p.slug===slug)?.frontmatter?.name||slug}</a><button type="button" onClick={()=>updateBlock({...active,pageSlugs:active.pageSlugs.filter(s=>s!==slug)})}>Detach</button></div>)}</div>
       {activeTemplate.fields.filter(f=>f.kind!=="sum").map(f=>{
         const v=active.values[f.id];const put=(value:string|number|boolean)=>updateBlock({...active,values:{...active.values,[f.id]:value}});
         return <label key={f.id}>{f.label}{f.kind==="boolean"?<input type="checkbox" checked={v===true} onChange={e=>put(e.target.checked)}/>:f.kind==="select"?<select value={String(v??"")} onChange={e=>put(e.target.value)}><option value="">Choose…</option>{f.options.map(o=><option key={o}>{o}</option>)}</select>:f.kind==="longtext"?<textarea value={String(v??"")} onChange={e=>put(e.target.value)}/>:f.kind==="number"?<input type="number" value={typeof v==="number"?v:""} onChange={e=>{if(e.target.value===""){const values={...active.values};delete values[f.id];updateBlock({...active,values});}else if(Number.isFinite(e.target.valueAsNumber))put(e.target.valueAsNumber);}}/>:<input value={String(v??"")} onChange={e=>put(e.target.value)}/>}</label>;
@@ -89,7 +96,7 @@ export default function StatblockClient({campaignId}:{campaignId:number}){
       <button onClick={()=>updateTemplate({...template,fields:[...template.fields,newField()]})}>Add field</button>
       <div className="statblock-actions"><button onClick={()=>{const t={...template,id:uid(),name:template.name+" (copy)"};change({...library,templates:[...library.templates,t]});setTemplateId(t.id);}}>Duplicate template</button><button onClick={()=>exportData({version:1,templates:[template],blocks:[]},"statblock-template.json")}>Export template package</button><button disabled={library.blocks.some(b=>b.templateId===template.id)} onClick={()=>{if(window.confirm("Delete template?")){change({...library,templates:library.templates.filter(t=>t.id!==template.id)});setTemplateId("");}}}>Delete template</button></div>
       </div>:<p>Select or create a template.</p>}</div></div>}
-    {tab==="transfer"&&<div className="statblock-form"><p>Export a portable JSON library or import a template package. Imports merge with the current draft and reject duplicate IDs; save to persist.</p><button onClick={()=>exportData(library,"statblocks.json")}>Export full library</button><label>Paste exported JSON<textarea rows={14} value={transfer} onChange={e=>setTransfer(e.target.value)}/></label><input aria-label="Open JSON file" type="file" accept=".json,application/json" onChange={async e=>{const file=e.target.files?.[0];if(file){if(file.size>4000000){setError("File too large.");return;}setTransfer(await file.text());}}}/><button onClick={importData}>Import into draft</button></div>}
+    {tab==="transfer"&&<div className="statblock-form"><p>Export a portable JSON library or import a template package. Imports reuse identical records and reject conflicting IDs without overwriting; save to persist.</p><button onClick={()=>exportData(library,"statblocks.json")}>Export full library</button><label>Paste exported JSON<textarea rows={14} value={transfer} onChange={e=>setTransfer(e.target.value)}/></label><input aria-label="Open JSON file" type="file" accept=".json,application/json" onChange={async e=>{const file=e.target.files?.[0];if(file){if(file.size>4000000){setError("File too large.");return;}setTransfer(await file.text());}}}/><button onClick={importData}>Import into draft</button></div>}
     </fieldset>
   </section>;
 }

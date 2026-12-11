@@ -17,7 +17,7 @@ const template = z.object({
 const value = z.union([z.string().max(20000),z.number().finite(),z.boolean()]);
 const block = z.object({
   id, templateId: id, name: z.string().trim().min(1).max(120),
-  pageSlug: z.string().max(200).default(""),
+  pageSlugs: z.array(z.string().min(1).max(200)).max(100).default([]),
   values: z.record(key,value), notes: z.string().max(20000).default("")
 });
 export const librarySchema = z.object({
@@ -35,6 +35,7 @@ export const librarySchema = z.object({
     }
   }
   for(const b of data.blocks){
+    if(!unique(b.pageSlugs)) problem("Duplicate article links in "+b.name);
     const t=data.templates.find(t=>t.id===b.templateId);
     if(!t){problem("Unknown template for "+b.name);continue;}
     for(const [k,v] of Object.entries(b.values)){
@@ -59,4 +60,18 @@ export function starterLibrary():Library {
     {id:"generic-vehicle",name:"Vehicle",system:"Generic",columns:3,fields:[make("crew","Crew","number","Attributes"),make("speed","Speed","number","Attributes"),make("durability","Durability","number","Attributes"),make("systems","Systems","longtext","Details")]},
     {id:"generic-spell",name:"Spell / Power",system:"Generic",columns:2,fields:[make("range","Range","text","Properties"),make("cost","Cost","text","Properties"),make("effect","Effect","longtext","Details")]}
   ]};
+}
+
+/** Reuse identical starter templates and reject conflicting IDs without overwriting. */
+export function mergeLibraries(current:Library,incoming:Library):Library {
+  function merge<T extends {id:string}>(a:T[],b:T[]):T[]{
+    const items=new Map(a.map(x=>[x.id,x]));
+    for(const item of b){
+      const previous=items.get(item.id);
+      if(previous&&JSON.stringify(previous)!==JSON.stringify(item))throw Error("Conflicting ID: "+item.id+". Existing data was not overwritten.");
+      if(!previous)items.set(item.id,item);
+    }
+    return [...items.values()];
+  }
+  return librarySchema.parse({version:1,templates:merge(current.templates,incoming.templates),blocks:merge(current.blocks,incoming.blocks)});
 }

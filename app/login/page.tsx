@@ -54,7 +54,7 @@ function LoginForm() {
         <div>
           <Logo href={null} size={40} />
           <h1>Sign in</h1>
-          <p className="muted">Manage GitHub-backed RPG campaign wikis from one private dashboard.</p>
+          <p className="muted">Manage local RPG campaign wikis from one private dashboard.</p>
         </div>
         <form onSubmit={submit} className="stack">
           <label>Email or username<input name="login" required /></label>
@@ -82,7 +82,6 @@ function LoginForm() {
           <p className="muted">Need an account? Ask your GM for a campaign invite, or the server&apos;s admin to set one up.</p>
         )}
         <p className="muted">New here? <Link href="/getting-started">Read the getting-started guide</Link>.</p>
-        <p className="muted">Just browsing? <Link href="/site">Explore public worlds</Link> — no account needed.</p>
       </section>
     </main>
   );
