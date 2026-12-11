@@ -1,0 +1,42 @@
+name: CoCampaign preview checks
+on:
+  push:
+    branches: [cocampaign-preview]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: docker compose build
+      - name: Smoke test
+        run: |
+          docker compose up -d
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/login >/dev/null; then
+              docker compose exec -T campaignrepo node -e 'if(process.env.COCAMPAIGN_CAMPAIGNS_DIR!=="/app/data/campaigns") process.exit(1)'
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Cleanup
+        if: always()
+        run: docker compose down
