@@ -2,7 +2,7 @@
 import { useEffect,useRef,useState } from "react";
 import { decodeLibrary,encodeLibrary } from "@/lib/statblock-transfer";
 import { formulaReferences } from "@/lib/statblock-formula";
-import { librarySchema,mergeLibraries,rollTemplateDice,type Library,type Field,type Template,type Statblock } from "@/lib/statblocks";
+import { librarySchema,mergeLibraries,rollTemplateDice,rollDiceExpression,type Library,type Field,type Template,type Statblock } from "@/lib/statblocks";
 import StatblockCard from "@/app/components/statblock-card";
 
 const uid=()=>crypto.randomUUID();
@@ -68,7 +68,7 @@ export default function StatblockClient({campaignId}:{campaignId:number}){
   }
   return <section className="statblock-studio">
     <div className="statblock-actions statblock-toolbar"><button className={tab==="blocks"?"button":"button secondary"} aria-pressed={tab==="blocks"} onClick={()=>setTab("blocks")}>Library ({library.blocks.length})</button><button className={tab==="templates"?"button":"button secondary"} aria-pressed={tab==="templates"} onClick={()=>setTab("templates")}>Templates ({library.templates.length})</button><button className={tab==="transfer"?"button":"button secondary"} aria-pressed={tab==="transfer"} onClick={()=>setTab("transfer")}>Import / Export</button><span className="statblock-spacer"/><button className="button" disabled={busy||!dirty} onClick={save}>Save changes</button><button disabled={busy} onClick={()=>{if(!dirty||window.confirm("Discard unsaved edits?"))void load();}}>Reload</button><span role="status">{busy?"Working…":dirty?"Unsaved changes":"Saved"}</span></div>
-    <div className="statblock-actions"><label>Dice (NdM ± modifier)<input value={dice} onChange={e=>setDice(e.target.value)}/></label><button onClick={()=>{const m=/^(\\d{1,2})d(\\d{1,4})([+-]\\d{1,5})?$/.exec(dice.replace(/\\s/g,"").toLowerCase());if(!m||Number(m[1])<1||Number(m[2])<2){setRoll("Use an expression such as 2d6+3.");return;}const rolls=Array.from({length:Number(m[1])},()=>1+Math.floor(Math.random()*Number(m[2])));const mod=Number(m[3]||0);setRoll("["+rolls.join(", ")+"] "+(mod>=0?"+":"")+mod+" = "+(rolls.reduce((a,b)=>a+b,0)+mod));}}>Roll</button><span role="status">{roll}</span></div>
+    <div className="statblock-actions"><label>Dice (NdM ± modifier)<input value={dice} onChange={e=>setDice(e.target.value)}/></label><button onClick={()=>{try{setRoll(rollDiceExpression(dice));}catch(e){setRoll(e instanceof Error?e.message:"Invalid dice expression.");}}}>Roll</button><span role="status">{roll}</span></div>
     {error&&<p role="alert" className="statblock-error">{error}</p>}
     <fieldset disabled={busy} className="statblock-fieldset">
     {tab==="blocks"&&<div className="statblock-workspace"><aside>

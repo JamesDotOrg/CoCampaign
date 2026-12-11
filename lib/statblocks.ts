@@ -93,7 +93,7 @@ export function playerArticleLibrary(library:Library,slug:string):Library {
   const templates=library.templates.filter(t=>blocks.some(b=>b.templateId===t.id)).map(t=>{
     const visible=new Set(t.fields.filter(f=>f.visibility==="players"&&f.kind==="number").map(f=>f.id));
     const fields=t.fields.filter(f=>f.visibility==="players"&&(f.kind!=="sum"||f.sources.every(id=>visible.has(id)))&&(f.kind!=="formula"||formulaReferences(f.formula||"").every(id=>visible.has(id))));
-    return {...t,fields};
+    return {id:t.id,name:t.name,system:t.system,columns:t.columns,appearance:t.appearance,fields:fields.map(f=>({id:f.id,label:f.label,kind:f.kind,section:f.section,span:f.span,visibility:f.visibility,options:f.kind==="select"?f.options:[],sources:f.kind==="sum"?f.sources:[],formula:f.kind==="formula"?f.formula:undefined}))};
   });
   return {version:1,templates,blocks:blocks.map(b=>{
     const fields=templates.find(t=>t.id===b.templateId)?.fields||[];
@@ -104,4 +104,12 @@ export function playerArticleLibrary(library:Library,slug:string):Library {
 export function rollTemplateDice(dice:NonNullable<Template["dice"]>,random:()=>number=Math.random){
   const rolls=Array.from({length:Math.max(1,Math.min(100,Math.trunc(dice.count)))},()=>1+Math.floor(random()*Math.max(2,Math.min(1000,Math.trunc(dice.sides)))));
   return {rolls,total:dice.mode==="pool"?rolls.filter(n=>n>=dice.target).length:rolls.reduce((a,b)=>a+b,0),label:dice.mode==="pool"?"hits":"total"};
+}
+
+export function rollDiceExpression(expression:string,random:()=>number=Math.random):string {
+  const m=/^(\d{1,2})d(\d{1,4})([+-]\d{1,5})?$/.exec(expression.replace(/\s/g,"").toLowerCase());
+  if(!m||Number(m[1])<1||Number(m[2])<2)throw Error("Use an expression such as 2d6+3.");
+  const rolls=Array.from({length:Number(m[1])},()=>1+Math.floor(random()*Number(m[2])));
+  const modifier=Number(m[3]||0);
+  return "["+rolls.join(", ")+"] "+(modifier>=0?"+":"")+modifier+" = "+(rolls.reduce((a,b)=>a+b,0)+modifier);
 }

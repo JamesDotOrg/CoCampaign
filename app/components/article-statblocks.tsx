@@ -8,6 +8,7 @@ export default function ArticleStatblocks({campaignId,slug,mode="gm"}:{campaignI
   const key=campaignId+":"+slug+":"+mode;
   const [data,setData]=useState<{key:string;library:Library}|null>(null);
   useEffect(()=>{
+    setData(null);
     const controller=new AbortController();
     const query=mode==="player"?"?mode=player&slug="+encodeURIComponent(slug):"";
     fetch("/api/campaigns/"+campaignId+"/statblocks"+query,{signal:controller.signal,cache:"no-store"})
